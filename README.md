@@ -1,1 +1,62 @@
-uv run uvicorn services.api.main:app --reload
+# JQueue
+
+A FastAPI-based job queue service.
+
+**Version:** 0.1.0
+
+## Prerequisites
+
+- Python 3.14+
+- [uv](https://github.com/astral-sh/uv) package manager
+- Docker (for containerized deployment)
+
+## Local Development
+
+Install dependencies and run the development server:
+
+```bash
+uv sync
+uv run python -m uvicorn services.api.main:app --reload
+```
+
+The API will be available at http://127.0.0.1:8000
+
+## Docker
+
+Build the production image:
+
+```bash
+docker build -t jqueue .
+```
+
+Run the container:
+
+```bash
+docker run -d -p 8000:8000 --name jqueue jqueue
+```
+
+The API will be available at http://localhost:8000
+
+To stop:
+
+```bash
+docker stop jqueue && docker rm jqueue
+```
+
+## API Endpoints
+
+- `GET /messages` - Get all messages
+- `POST /messages` - Add a message (body: `{"content": "string"}`)
+- `/docs` - OpenAPI/Swagger documentation
+
+### Example Requests
+
+```bash
+# Get all messages
+curl http://localhost:8000/messages
+
+# Add a message
+curl -X POST http://localhost:8000/messages \
+  -H "Content-Type: application/json" \
+  -d '{"content": "Hello World"}'
+```
