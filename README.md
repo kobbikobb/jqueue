@@ -26,13 +26,13 @@ The API will be available at http://127.0.0.1:8000
 Build the production image:
 
 ```bash
-docker build -t jqueue .
+sudo docker build -t jqueue .
 ```
 
 Run the container:
 
 ```bash
-docker run -d -p 8000:8000 --name jqueue jqueue
+sudo docker run -d -p 8000:8000 --name jqueue jqueue
 ```
 
 The API will be available at http://localhost:8000
@@ -40,7 +40,7 @@ The API will be available at http://localhost:8000
 To stop:
 
 ```bash
-docker stop jqueue && docker rm jqueue
+sudo docker stop jqueue && sudo docker rm jqueue
 ```
 
 ## API Endpoints
