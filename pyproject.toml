@@ -1,7 +1,7 @@
 [project]
 name = "jqueue"
 version = "0.1.0"
-description = "Add your description here"
+description = "Simple Job Queue"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -9,4 +9,12 @@ dependencies = [
     "redis>=7.3.0",
     "rq>=2.7.0",
     "uvicorn>=0.41.0",
+    "schedule>=1.2.0",
+    "httpx>=0.28.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.28.0",
 ]

@@ -16,3 +16,7 @@ def get_messages():
 def post_message(message: Message):
     messages.append(message.content)
     return {"message": "Message added"}
+
+@app.get("/health")
+def get_health():
+    return {"status": "ok"}
