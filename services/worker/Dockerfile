@@ -1,18 +1,20 @@
-FROM Python:3.14-slim
+FROM python:3.14.3-slim
 
-WORKDIR /app
+# ── Create non-root user ───────────────────────────────────────────────────────
+RUN adduser --disabled-password --gecos "" appuser
 
+# ── Install uv ────────────────────────────────────────────────────────────────
 RUN pip install uv
 
+# ── Dependencies ──────────────────────────────────────────────────────────────
+WORKDIR /app
+
 COPY pyproject.toml uv.lock ./
+RUN uv pip install --system -r pyproject.toml
 
-RUN uv sync --frozen --no-dev
-
-RUN adduser --disabled-password --gecos "" appuser
+# ── Application code ──────────────────────────────────────────────────────────
 COPY --chown=appuser:appuser services/worker/ ./services/worker/
 
+# ── Runtime ───────────────────────────────────────────────────────────────────
 USER appuser
-
-# No EXPOSE needed - worker only makes outbound calls
-
 CMD ["python", "-m", "services.worker.main"]

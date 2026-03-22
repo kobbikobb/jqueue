@@ -42,4 +42,8 @@ def run_scheduler():
 
 
 if __name__ == "__main__":
+
+    logger.info("Starting...")
+    print("Starting!")
+
     run_scheduler()
