@@ -60,3 +60,16 @@ curl -X POST http://localhost:8000/messages \
   -H "Content-Type: application/json" \
   -d '{"content": "Hello World"}'
 ```
+
+## Useful
+
+To fix, rebuild the image:
+```
+docker-compose build --no-cache worker
+docker-compose up -d worker
+```
+
+Or use:
+```
+docker-compose up -d --build worker
+```
